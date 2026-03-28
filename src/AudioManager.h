@@ -5,10 +5,18 @@
 #include "AudioObject.h"
 
 #include <string>
+#include <filesystem>
 
 class Renderer;
 
 class AudioEngine;
+
+struct ObjectAsset {
+    std::string name;
+    std::string folderPath;
+    std::string wavPath;
+    std::string imagePath;
+};
 
 class AudioManager {
 public:
@@ -24,6 +32,10 @@ private:
     Renderer* renderer = nullptr;
     std::vector<AudioObject> objects;
 public:
+    // scan an `objects/` directory for available object asset folders
+    std::vector<ObjectAsset> scanObjectLibrary(const std::string &dirPath) const;
+    // add object by specifying wav/image files (name optional)
+    void addObjectFromFiles(const std::string &wavPath, const std::string &imagePath, const std::string &name = "", float x = 0.0f, float z = 0.0f);
     bool saveScene(const std::string &path) const;
     bool loadScene(const std::string &path);
 };

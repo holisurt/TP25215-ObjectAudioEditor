@@ -8,6 +8,7 @@
 #include <memory>
 #include <chrono>
 #include <iostream>
+#include <fstream>
 #include <random>
 #include <filesystem>
 #include <string>
@@ -218,6 +219,41 @@ void Application::run() {
             if (ImGui::Button("Cancel")) { showAddWindow = false; }
             ImGui::End();
         }
+
+        // Object Library: scan `objects/` subfolders and allow spawning
+        ImGui::Begin("Object Library");
+        static char objectsDirBuf[1024] = "objects";
+        ImGui::InputText("Objects Dir", objectsDirBuf, sizeof(objectsDirBuf));
+        ImGui::SameLine();
+        if (ImGui::Button("Refresh")) { /* will refresh on next frame */ }
+        auto assets = manager->scanObjectLibrary(std::string(objectsDirBuf));
+        if (assets.empty()) {
+            ImGui::Text("No objects found in '%s'", objectsDirBuf);
+            if (ImGui::Button("Create demo folder")) {
+                std::filesystem::path od(objectsDirBuf);
+                od /= "demo";
+                std::error_code ec;
+                std::filesystem::create_directories(od, ec);
+                if (!ec) {
+                    std::ofstream readme((od / "README.txt").string());
+                    if (readme) {
+                        readme << "Place a WAV file and an image (jpg/png) in this folder.\n";
+                        readme.close();
+                    }
+                }
+            }
+        } else {
+            for (const auto &asset : assets) {
+                ImGui::Text("%s", asset.name.c_str());
+                ImGui::SameLine();
+                std::string btnId = std::string("Spawn##") + asset.name;
+                if (ImGui::Button(btnId.c_str())) {
+                    manager->addObjectFromFiles(asset.wavPath, asset.imagePath, asset.name);
+                }
+                ImGui::Separator();
+            }
+        }
+        ImGui::End();
 
         if (showSaveWindow) {
             ImGui::Begin("Save Scene", &showSaveWindow, ImGuiWindowFlags_AlwaysAutoResize);
