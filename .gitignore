@@ -1,0 +1,10 @@
+build/
+objaudio.log
+*.o
+*.obj
+*.exe
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
