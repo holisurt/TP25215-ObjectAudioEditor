@@ -1,0 +1,5 @@
+Object: drums
+Frequency: 150.0 Hz
+Wave Type: sawtooth
+Audio File: drums.wav
+Image File: drums.png

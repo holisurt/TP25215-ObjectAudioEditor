@@ -65,6 +65,12 @@ Tips:
 6) Demo
 
 - `File -> Spawn Demo` will create 3 demo objects with generated tones for quick testing.
+- Or use the **Object Library** panel to load pre-made demo objects:
+  - **Strings** (Red Circle): 220 Hz sine wave
+  - **Synth** (Blue Square): 440 Hz square wave  
+  - **Drums** (Green Triangle): 150 Hz sawtooth wave
+
+  Click the `Spawn` button next to each object in the Object Library to add it to the scene. See [QUICK_START.md](QUICK_START.md) for a quick 30-second setup guide!
 
 7) Uploading images
 
@@ -97,3 +103,14 @@ git push -u origin main
 ## Notes & next steps
 
 - Current prototype implements core real-time spatial audio behavior and a simple UI. Features planned: loading image thumbnails, improved file browsing, EFX reverb support, better file dialogs, and scene export formats.
+
+## Demo Scene Documentation
+
+Complete demo setup with 3 audio objects, images, and audio files has been created:
+
+- **[QUICK_START.md](QUICK_START.md)** — 30-second quick start guide for loading and using the demo
+- **[DEMO_SETUP.md](DEMO_SETUP.md)** — Complete technical setup guide with detailed object descriptions
+- **[DEMO_SUMMARY.md](DEMO_SUMMARY.md)** — Full summary report of what was created
+- **[create_demo_assets.py](create_demo_assets.py)** — Script used to generate demo audio and images
+
+Demo objects are located in: `objects/demo/`

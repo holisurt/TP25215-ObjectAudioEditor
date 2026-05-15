@@ -1,0 +1,5 @@
+Object: synth
+Frequency: 440.0 Hz
+Wave Type: square
+Audio File: synth.wav
+Image File: synth.png

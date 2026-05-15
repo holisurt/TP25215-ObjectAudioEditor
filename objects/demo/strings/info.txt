@@ -1,0 +1,5 @@
+Object: strings
+Frequency: 220.0 Hz
+Wave Type: sine
+Audio File: strings.wav
+Image File: strings.png
